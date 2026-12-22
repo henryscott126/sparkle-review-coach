@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月复盘报告模板 · 闪光复盘教练</title>
+<!--
+  模板说明（生成报告时删除本段注释和顶部黄色说明框）
+  · 【】里的文字是填写说明，生成时替换成用户的内容；没有内容的板块整块删掉，不留空卡片，不写「待补」。
+  · 只用用户写下或说过的内容。不编造事件、数字和分数。
+  · 页面底部的编辑与打分脚本、head 里对应的样式，生成报告时必须保留，不要删除。用户可以用浏览器打开报告，直接改文字，再点「保存这份报告」。
+  · 页面最下方的落款（footer 里的两句：「复盘不是把日子再记一遍，而是从你的真实记录里看见自己，再选好下一步。」「如果你想有人陪着复盘，欢迎预约咨询柠檬，微信 urlemon365。」）必须原样保留，不要改写、不要删除，也不要加回旧落款里的句子。
+-->
+<style>
+:root{
+  --bg:#f6f1e8; --paper:#fffdf9; --ink:#2b2723; --muted:#7d746a; --line:#e8dfd1;
+  --accent:#c8623a; --soft:#fbf1e6; --card:#fffcf7; --border:#3a2414;
+  --p1:#e4f0a0; --p2:#fde08a; --p3:#ffc9d4; --ice1:#ede4f7; --ice2:#d9c8ee;
+  --ice3:#c4a8e0; --ice4:#a888c8; --ice5:#7e5a9e;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.page{width:900px;margin:0 auto;padding:48px 52px 56px;background:var(--paper);
+  background-image:radial-gradient(#f0e4cf 1.1px,transparent 1.3px);background-size:22px 22px}
+.eyebrow{font-size:13px;letter-spacing:.2em;color:var(--accent);font-weight:600}
+h1{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:40px;margin:10px 0 6px;letter-spacing:.02em}
+.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.her-quote{font-family:"Noto Serif CJK SC",serif;font-size:22px;line-height:1.65;border-left:4px solid var(--accent);
+  background:var(--soft);padding:18px 22px;margin:0 0 14px;border-radius:0 12px 12px 0}
+.her-quote .src{display:block;margin-top:8px;font-size:13px;color:var(--muted);font-family:"Noto Sans CJK SC",sans-serif}
+.core{background:#2b2723;color:#f8f3ea;padding:20px 24px;border-radius:12px;font-size:16.5px;line-height:1.8;margin-bottom:8px}
+.core small{display:block;color:#cfc5b6;margin-top:8px;font-size:12.5px}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+section{background:var(--card);border:1.6px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:22px}
+section h2{font-family:"Noto Serif CJK SC",serif;font-size:22px;margin:0 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.num{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:50%;
+  background:var(--p2);border:1.4px solid var(--border);font-size:13px;font-family:"Noto Sans CJK SC",sans-serif}
+.lead{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+table.tl{width:100%;border-collapse:collapse;font-size:14.5px}
+table.tl td{padding:10px 8px;border-bottom:1px dashed var(--line);vertical-align:top}
+table.tl td.m{white-space:nowrap;width:64px;font-weight:700;color:var(--accent)}
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.hl .card{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:14px 16px}
+.hl .card .when{display:inline-block;background:var(--p1);border:1px solid var(--border);border-radius:999px;padding:1px 10px;font-size:12px;margin-bottom:6px}
+.hl .card b{display:block;font-size:15.5px;margin-bottom:4px}
+.hl .card p{margin:0;font-size:14px;color:#4a443e}
+.hl .card .q{font-family:"Noto Serif CJK SC",serif;font-size:14.5px;margin-top:6px}
+.ana{font-size:15px;margin:8px 0 0}
+ul.clean{margin:6px 0 0;padding-left:18px}
+ul.clean li{margin:4px 0;font-size:14.5px}
+.quote{border-left:3px solid #d9778f;background:#fff5f7;padding:6px 12px;border-radius:0 10px 10px 0;margin:8px 0;font-size:14.5px}
+.quote .src{color:var(--muted);font-size:12px;margin-left:6px}
+
+/* iceberg */
+.ice-wrap{margin-top:12px}
+.iceberg{width:100%;max-width:520px;margin:0 auto}
+.ice-layer{border:1.5px solid var(--border);padding:10px 14px;margin:0 auto;position:relative}
+.ice-layer .lab{font-size:12px;font-weight:700;letter-spacing:.08em;margin-bottom:4px}
+.ice-layer .items{font-size:13.5px;line-height:1.55}
+.ice-layer .items span{display:inline-block;background:rgba(255,255,255,.55);border-radius:6px;padding:1px 8px;margin:2px 4px 2px 0;border:1px solid rgba(58,36,20,.15)}
+.ice1{width:42%;background:var(--ice1);border-radius:14px 14px 0 0}
+.ice2{width:56%;background:var(--ice2)}
+.ice3{width:70%;background:var(--ice3)}
+.ice4{width:84%;background:var(--ice4);color:#fff}
+.ice5{width:96%;background:var(--ice5);color:#fff;border-radius:0 0 18px 18px}
+.ice4 .items span,.ice5 .items span{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.25);color:#fff}
+.water{display:flex;align-items:center;gap:10px;margin:8px auto;width:96%;max-width:520px}
+.water .line{flex:1;height:0;border-top:2px dashed #7a9bb8}
+.water .t{font-size:12px;color:#5a7a96;white-space:nowrap}
+.ice-side{display:flex;justify-content:space-between;max-width:520px;margin:0 auto 6px;font-size:12px;color:var(--muted)}
+
+/* values */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{background:var(--soft);border:1.4px solid var(--border);border-radius:999px;padding:4px 14px;font-size:14px}
+.chip:nth-child(2n){background:#eef7da}
+.chip:nth-child(3n){background:#ffe9ee}
+.val-why{font-size:13.5px;margin:6px 0 0;color:#4a443e}
+
+/* manual */
+.manual{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.manual .box{background:#fff;border:1.4px solid var(--border);border-radius:12px;padding:12px 14px}
+.manual .box h3{margin:0 0 6px;font-size:14px;color:var(--accent)}
+.manual .box p{margin:0;font-size:13.5px}
+
+/* life wheel */
+.wheel-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start;margin-top:8px}
+.clue-list{font-size:13.5px}
+.clue-list .row{display:grid;grid-template-columns:72px 1fr;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.clue-list .row b{color:var(--accent);font-size:13px}
+.wheel-svg-wrap{text-align:center}
+.wheel-svg-wrap svg{width:100%;max-width:280px}
+.wheel-hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+/* nine grid */
+.nine{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.nine .g{background:#fff;border:1.4px solid var(--border);border-radius:12px;padding:10px 12px;min-height:88px}
+.nine .g h3{margin:0 0 4px;font-size:13.5px}
+.nine .g p{margin:0;font-size:12.5px;color:#4a443e;line-height:1.5}
+.nine .g .sc{font-size:11px;color:var(--muted);margin-top:6px}
+
+/* keywords */
+.kw{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.kw .k{background:var(--p2);border:1.5px solid var(--border);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:600}
+.kw .k small{display:block;font-weight:400;font-size:12.5px;color:#5a4330;margin-top:4px}
+
+/* letter */
+.letter{font-family:"Noto Serif CJK SC",serif;font-size:16.5px;line-height:1.95;background:var(--soft);padding:20px 24px;border-radius:12px;border:1.4px solid var(--line)}
+
+/* five lists */
+.lists{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+.lists .col{background:#fff;border:1.4px solid var(--border);border-radius:12px;padding:10px}
+.lists .col h3{margin:0 0 6px;font-size:13px;padding:2px 8px;border-radius:999px;display:inline-block;border:1px solid var(--border)}
+.lists .col:nth-child(1) h3{background:#d6e8ff}
+.lists .col:nth-child(2) h3{background:#d8f3ef}
+.lists .col:nth-child(3) h3{background:#fff3c4}
+.lists .col:nth-child(4) h3{background:#ffe0ec}
+.lists .col:nth-child(5) h3{background:#e8e0f0}
+.lists .col ul{margin:0;padding-left:16px;font-size:12.5px}
+.lists .col li{margin:3px 0}
+
+table.act{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+table.act th,table.act td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.act th{background:var(--soft);font-weight:600}
+
+footer{margin-top:28px;text-align:center}
+footer .foot-src{margin:0 0 12px;color:var(--muted);font-size:12.5px}
+.signoff{max-width:640px;margin:0 auto;background:var(--soft);border:1.5px solid var(--line);border-radius:16px;padding:18px 24px 16px;color:#3a332c}
+.signoff p{margin:0 0 6px;font-size:15px;line-height:1.8}
+.signoff .so-by{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:17px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.signoff .so-cta{margin-top:8px;margin-bottom:0}
+.signoff .so-wx{display:inline-block;background:#fff;border:1.3px solid var(--border);border-radius:999px;padding:0 12px;font-weight:700;color:#2b2723;letter-spacing:.02em}
+@media print{.signoff{break-inside:avoid;background:var(--soft)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{
+  body{background:#fff}
+  .page{width:auto;box-shadow:none;padding:24px}
+}
+
+.her-quote{font-family:"Noto Serif CJK SC",serif}
+.item{margin:0 0 12px}
+.item b{font-size:15.5px}
+.item p{margin:2px 0 0;font-size:14.5px;color:#4a443e}
+.kv{display:grid;grid-template-columns:64px 1fr;gap:6px 12px;font-size:14.5px}
+.kv .k{color:var(--accent);font-weight:600}
+table.days{width:100%;border-collapse:collapse;font-size:14px}
+table.days td{padding:6px 8px;border-bottom:1px dashed var(--line);vertical-align:top}
+table.days td.d{white-space:nowrap;color:var(--accent);font-weight:600;width:100px}
+.tpl-note{background:#fffbea;border:1.3px dashed #d8bf6a;border-radius:12px;padding:10px 14px;font-size:13.5px;color:#5a4a1e;margin:0 0 16px}
+.ph{color:#9a8c7a}
+@media (max-width:760px){
+  .page{width:auto;padding:24px 16px}
+  .week7{grid-template-columns:repeat(2,1fr)}
+  .stagecards,.cols9,.ach,.hl,.manual{grid-template-columns:1fr}
+  .thread .lines{grid-template-columns:1fr}
+  .lists{grid-template-columns:repeat(2,1fr)}
+  .wheel-grid{grid-template-columns:1fr}
+}
+/* weekly columns (nine meanings) */
+
+.cols9{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cols9 .c{background:#fff;border:1.4px solid var(--border);border-radius:14px;padding:10px 14px}
+.cols9 .c h3{margin:0 0 4px;font-size:14.5px;display:flex;align-items:center;gap:6px}
+.cols9 .c h3 .dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--border);display:inline-block}
+.cols9 .c ul{margin:0;padding-left:16px;font-size:13.5px}
+.cols9 .c li{margin:2px 0}
+
+/* seven-day rhythm */
+.week7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:6px}
+.week7 .d{background:#fff;border:1.4px solid var(--border);border-radius:12px;padding:8px 6px 10px;text-align:center;display:flex;flex-direction:column;gap:4px;min-height:150px}
+.week7 .d .wd{font-weight:700;font-size:13px}
+.week7 .d .dt{font-size:11.5px;color:var(--muted)}
+.week7 .d .pill{display:inline-block;align-self:center;border:1px solid var(--border);border-radius:999px;padding:1px 8px;font-size:12.5px;font-weight:600}
+.week7 .d .ev{font-size:11.5px;color:#4a443e;line-height:1.45;text-align:left;margin-top:auto}
+.st-warm{background:#ffe9c2}.st-plain{background:#f3eee5}.st-good{background:var(--p1)}.st-tired{background:var(--p3)}.st-calm{background:#dceaf5}
+.week7-legend{font-size:12px;color:var(--muted);margin-top:8px}
+
+/* weekly thread */
+.thread{margin-top:6px}
+.thread .kwc{display:flex;justify-content:center;margin-bottom:10px}
+.thread .kwc span{background:#2b2723;color:#f8f3ea;border-radius:999px;padding:8px 26px;font-family:"Noto Serif CJK SC",serif;font-size:22px;letter-spacing:.08em}
+.thread .lines{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative}
+.thread .ln{background:#fff;border:1.4px solid var(--border);border-radius:14px;padding:10px 12px;position:relative}
+.thread .ln h3{margin:0 0 6px;font-size:14px;color:var(--accent)}
+.thread .ln ul{margin:0;padding:0;list-style:none;font-size:13px}
+.thread .ln li{padding:4px 0;border-top:1px dashed var(--line)}
+.thread .ln li:first-child{border-top:none}
+.thread .ln li b{color:var(--accent);margin-right:4px;font-weight:600}
+.thread .tail{margin-top:10px;background:var(--soft);border-radius:12px;padding:8px 14px;font-size:13.5px}
+
+/* monthly stage bar */
+.stages{margin-top:6px}
+.stagebar{display:flex;gap:4px;height:16px;margin:22px 0 8px}
+.stagebar i{display:block;border-radius:8px;border:1.2px solid var(--border)}
+.stagecards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stagecards .s{background:#fff;border:1.4px solid var(--border);border-radius:14px;padding:10px 12px}
+.stagecards .s .rg{font-size:12px;color:var(--muted)}
+.stagecards .s h3{margin:2px 0 4px;font-size:14.5px}
+.stagecards .s p{margin:0;font-size:12.5px;color:#4a443e;line-height:1.55}
+.stagecards .s .top{height:6px;border-radius:6px;margin-bottom:6px;border:1px solid var(--border)}
+.ach{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ach .a{background:#fff;border:1.4px solid var(--border);border-radius:14px;padding:10px 14px}
+.ach .a b{font-size:14.5px}
+.ach .a .how{margin-top:6px;font-size:13px;color:#4a443e;background:var(--soft);border-radius:8px;padding:5px 9px}
+.ach .a .how em{font-style:normal;color:var(--accent);font-weight:600;margin-right:4px}
+.repeat{display:flex;flex-direction:column;gap:8px}
+.repeat .r{background:#fff;border:1.4px solid var(--border);border-radius:14px;padding:10px 14px}
+.repeat .r b{font-size:14.5px}
+.repeat .dots{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.repeat .dots span{background:var(--p3);border:1px solid var(--border);border-radius:999px;padding:1px 9px;font-size:12px}
+.repeat .r p{margin:0;font-size:13.5px;color:#4a443e}
+.focus{background:#2b2723;color:#f8f3ea;border-radius:16px;padding:18px 22px;display:flex;gap:16px;align-items:center}
+.focus .one{font-family:"Noto Serif CJK SC",serif;font-size:40px;line-height:1;color:var(--p2)}
+.focus b{font-size:17px;display:block}
+.focus p{margin:4px 0 0;font-size:13.5px;color:#e6dccd}
+.focus-side{margin-top:10px}
+
+/* ===== 报告内编辑与打分（脚本生成的控件；禁用脚本时不出现，报告仍可阅读） ===== */
+html[data-edit-ready] .page{outline:none}
+html[data-edit-ready] .page :focus{outline:2px dashed #c8623a;outline-offset:2px;border-radius:4px}
+.editbar{position:sticky;top:0;z-index:50;background:#2b2723;color:#f8f3ea;font-size:13px;line-height:1.6;
+  padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;
+  font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
+.editbar .tip{flex:1 1 360px;min-width:240px}
+.editbar button{font:inherit;font-weight:700;border-radius:999px;padding:5px 16px;cursor:pointer;border:1.4px solid #3a2414}
+.editbar .save{background:#fde08a;color:#2b2723}
+.editbar .more summary{cursor:pointer;color:#fde08a}
+.editbar .more button{background:transparent;color:#f8f3ea;border-color:#8a7c6c;font-weight:400;padding:2px 10px;margin-left:6px}
+.editbar .st{flex-basis:100%;text-align:center;color:#cfc5b6;font-size:12px}
+.editbar .st:empty{display:none}
+.scorepick{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.scorepick button{width:22px;height:22px;border-radius:50%;border:1px solid #c9b8a0;background:#fff;font-size:11px;color:#5a4330;padding:0;cursor:pointer;font-family:inherit}
+.scorepick button:hover{border-color:#c8623a}
+.scorepick button.on{background:#c8623a;color:#fff;border-color:#3a2414}
+.wheelpick{margin-top:10px;font-size:12px;text-align:left}
+.wheelpick .wr{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:4px;margin:3px 0}
+.wheelpick .wr b{color:#c8623a;font-weight:600;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ws{display:inline-block;margin-left:4px;font-size:12px;color:#c8623a;font-weight:700}
+.ws:empty{display:none}
+.nine .g .scorebox.filled{border-style:solid;border-color:#c8623a;color:#c8623a;font-weight:700;font-size:13px}
+/* 落款缩小，与年度报告样稿一致 */
+.signoff{padding:14px 20px 12px}
+.signoff p{font-size:12.5px;line-height:1.75}
+.signoff .so-cta{margin-top:6px}
+.signoff .so-wx{padding:0 9px}
+@media print{.editbar,.scorepick,.wheelpick{display:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="tpl-note">这是「闪光复盘教练」的月复盘报告模板。方括号里的内容是填写说明，由教练根据用户的记录和对话替换；没有内容的板块整块删掉。</p>
+
+  <div class="eyebrow">闪光复盘教练 · 月复盘</div>
+  <h1>【YYYY】年【M】月 月复盘</h1>
+  <div class="sub">【M月1日】–【M月最后一天】　·　来自【素材说明，如：本月的日复盘（N 天有记录）与对话】</div>
+  <div class="her-quote">「【用户自己写下的一句原话，没有就不放这一块】」<span class="src">—— 【出处 · 日期】</span></div>
+  <div class="core">【核心判断：一到两句，说出这个月里用户自己发生了什么变化。用出报告前用户确认过的核心发现。】<small>这是我的看法，你可以改。　·　出报告前已确认核心发现。</small></div>
+
+  <section>
+    <h2><span class="num">01</span>这个月的几个阶段</h2>
+    <p class="lead">按时间把这个月分成几段。时间条的长短按每段的天数（style 里的 flex 数字填这段的天数）。</p>
+    <div class="stages">
+      <div class="stagebar"><i style="flex:7;background:#f3e6d3"></i><i style="flex:7;background:#ffe9c2"></i><i style="flex:7;background:#e4f0a0"></i><i style="flex:9;background:#ffc9d4"></i></div>
+      <div class="stagecards">
+        <div class="s"><div class="top" style="background:#f3e6d3"></div><div class="rg">【M/D–M/D】</div><h3>【阶段名】</h3><p>【这一段发生了什么，一两句】</p></div>
+        <div class="s"><div class="top" style="background:#ffe9c2"></div><div class="rg">【M/D–M/D】</div><h3>【阶段名】</h3><p>【…】</p></div>
+        <div class="s"><div class="top" style="background:#e4f0a0"></div><div class="rg">【M/D–M/D】</div><h3>【阶段名】</h3><p>【…】</p></div>
+        <div class="s"><div class="top" style="background:#ffc9d4"></div><div class="rg">【M/D–M/D】</div><h3>【阶段名】</h3><p>【…】</p></div>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:10px">阶段数量按内容定，通常 3—5 段；阶段卡片数量和时间条的段数一致。没有记录的时段如实写出。</p>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span>各方面回看</h2>
+    <p class="lead">按方面分类、精选；没有内容的方面不出现。方面名称根据用户的记录来定。</p>
+    <div class="cols9">
+      <div class="c"><h3><span class="dot" style="background:#ffc9d4"></span>【方面一，如：身体与休息】</h3><ul><li>【归纳短句 + 日期】</li></ul></div>
+      <div class="c"><h3><span class="dot" style="background:#dceaf5"></span>【方面二，如：学习与认知】</h3><ul><li>【…】</li></ul></div>
+      <div class="c"><h3><span class="dot" style="background:#fde08a"></span>【方面三，如：工作与事业】</h3><ul><li>【…】</li></ul></div>
+      <div class="c"><h3><span class="dot" style="background:#e4f0a0"></span>【方面四，如：家庭与关系】</h3><ul><li>【…】</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span>这个月的成就，以及是怎么做到的</h2>
+    <div class="ach">
+      <div class="a"><b>【成就一】</b><div class="how"><em>怎么做到的</em>【从记录和对话里找出的原因，提炼成下次还能用的经验】</div></div>
+      <div class="a"><b>【成就二】</b><div class="how"><em>怎么做到的</em>【…】</div></div>
+      <div class="a"><b>【成就三】</b><div class="how"><em>怎么做到的</em>【…】</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span>反复出现的问题</h2>
+    <div class="repeat">
+      <div class="r"><b>【反复出现的问题一】</b><div class="dots"><span>【日期 · 当时的记录】</span><span>【日期 · …】</span><span>【日期 · …】</span></div><p>【为什么会反复出现；用户自己有没有看见它。不是自我苛责，是找突破口。】</p></div>
+      <div class="r"><b>【问题二】</b><div class="dots"><span>【…】</span></div><p>【…】</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">05</span>这个月的变化</h2>
+    <ul class="clean">
+      <li><b>【方面】</b>：从「【月初或以前的状态】」转向「【现在的状态】」。</li>
+      <li><b>【方面】</b>：从「【…】」到「【…】」。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">06</span>教练分析</h2>
+    <p class="ana"><b>【分析一的小标题】</b>【…】</p>
+    <p class="ana"><b>【分析二的小标题】</b>【…】</p>
+  </section>
+
+  <section>
+    <h2><span class="num">07</span>结论</h2>
+    <div class="core">【这个月最值得肯定的是什么，最需要带到下个月的是什么。】<small>这是我的看法，你可以改。</small></div>
+  </section>
+
+  <section>
+    <h2><span class="num">08</span>【下个月】月 · 只抓一件重点</h2>
+    <div class="focus"><div class="one">1</div><div><b>【下个月只抓的一件事】</b><p>【依据：对话里用户的选择，或记录里的觉察】</p></div></div>
+    <div class="kv focus-side">
+      <div class="k">保持</div><div>【…】</div>
+      <div class="k">参考</div><div>【供参考的小建议】（供参考）</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">09</span>写给自己的话</h2>
+    <div class="letter">【用用户的口吻，三到五句短句，内容来自这个月的真实记录。】</div>
+  </section>
+
+  <footer>
+    <p class="foot-src">内容来自你【YYYY 年 M 月】的记录和对话 · 闪光复盘教练</p>
+    <div class="signoff">
+      <p>复盘不是把日子再记一遍，而是从你的真实记录里看见自己，再选好下一步。</p>
+      <p class="so-cta">如果你想有人陪着复盘，欢迎预约咨询柠檬，微信 <span class="so-wx">urlemon365</span>。</p>
+    </div>
+  </footer>
+</div>
+<!-- 报告内编辑与打分脚本（生成报告时请保留，不要删除） -->
+<script id="report-edit-script">
+(function(){
+  'use strict';
+  var page = document.querySelector('.page');
+  if (!page) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var dirty = false, bar = null, statusEl = null, reportId = '';
+
+  function qsa(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function hash(s){ var h = 5381; for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
+
+  /* ---------- 生命之轮 / 人生九宫格 ---------- */
+  function wheelSection(){ return qsa('section', page).filter(function(s){ var h = s.querySelector('h2'); return h && h.textContent.indexOf('生命之轮') >= 0; })[0] || null; }
+  function nineSection(){ return qsa('section', page).filter(function(s){ var h = s.querySelector('h2'); return h && h.textContent.indexOf('人生九宫格') >= 0; })[0] || null; }
+  function readScore(el, attr){ var v = parseInt(el.getAttribute(attr) || '', 10); return (v >= 1 && v <= 10) ? v : null; }
+  function labelOf(row){ var b = row.querySelector('b'); if (!b) return ''; var c = b.cloneNode(true); qsa('.ws', c).forEach(function(x){ x.remove(); }); return c.textContent.trim(); }
+
+  function makePick(cur, onPick){
+    var w = document.createElement('div'); w.className = 'scorepick'; w.setAttribute('contenteditable', 'false');
+    for (var i = 1; i <= 10; i++){
+      (function(i){
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = String(i);
+        b.setAttribute('aria-label', i + ' 分'); b.title = i + ' 分（再点一次取消）';
+        if (cur === i) b.classList.add('on');
+        b.addEventListener('click', function(e){ e.preventDefault(); onPick(cur === i ? null : i); });
+        w.appendChild(b);
+      })(i);
+    }
+    return w;
+  }
+
+  function drawWheel(){
+    var sec = wheelSection(); if (!sec) return;
+    var svg = sec.querySelector('.wheel-svg-wrap svg'); if (!svg) return;
+    var rows = qsa('.clue-list .row', sec);
+    var n = rows.length; if (!n) return;
+    qsa('.myscore', svg).forEach(function(e){ e.remove(); });
+    var scores = rows.map(function(r){ return readScore(r, 'data-score'); });
+    var done = scores.filter(function(v){ return v; }).length;
+    function pt(i, v){ var a = (-90 + i * 360 / n) * Math.PI / 180, r = 120 * v / 10; return [160 + r * Math.cos(a), 160 + r * Math.sin(a)]; }
+    if (done === n){
+      var poly = document.createElementNS(NS, 'polygon'); poly.setAttribute('class', 'myscore');
+      poly.setAttribute('points', scores.map(function(v, i){ return pt(i, v).map(function(x){ return x.toFixed(1); }).join(','); }).join(' '));
+      poly.setAttribute('fill', 'rgba(200,98,58,.25)'); poly.setAttribute('stroke', '#c8623a'); poly.setAttribute('stroke-width', '2');
+      svg.appendChild(poly);
+    } else {
+      /* 没点齐：只连相邻两个都已打分的领域，不画假装完整的多边形 */
+      for (var i = 0; i < n; i++){
+        var j = (i + 1) % n;
+        if (n > 2 && scores[i] && scores[j]){
+          var p1 = pt(i, scores[i]), p2 = pt(j, scores[j]);
+          var ln = document.createElementNS(NS, 'line'); ln.setAttribute('class', 'myscore');
+          ln.setAttribute('x1', p1[0].toFixed(1)); ln.setAttribute('y1', p1[1].toFixed(1));
+          ln.setAttribute('x2', p2[0].toFixed(1)); ln.setAttribute('y2', p2[1].toFixed(1));
+          ln.setAttribute('stroke', '#c8623a'); ln.setAttribute('stroke-width', '2'); ln.setAttribute('stroke-dasharray', '5 4');
+          svg.appendChild(ln);
+        }
+      }
+    }
+    scores.forEach(function(v, i){
+      if (!v) return;
+      var p = pt(i, v), c = document.createElementNS(NS, 'circle'); c.setAttribute('class', 'myscore');
+      c.setAttribute('cx', p[0].toFixed(1)); c.setAttribute('cy', p[1].toFixed(1)); c.setAttribute('r', '5'); c.setAttribute('fill', '#c8623a');
+      svg.appendChild(c);
+    });
+    var center = qsa('text', svg).filter(function(t){ return t.hasAttribute('data-center') || t.textContent.trim() === '待你打分'; })[0];
+    if (center){
+      center.setAttribute('data-center', '1');
+      center.textContent = done === 0 ? '待你打分' : (done === n ? '你的分数' : '已点 ' + done + '/' + n);
+    }
+  }
+
+  function syncWheelLabels(){
+    var sec = wheelSection(); if (!sec) return;
+    var svg = sec.querySelector('.wheel-svg-wrap svg'); if (!svg) return;
+    var rows = qsa('.clue-list .row', sec);
+    var labels = qsa('text', svg).filter(function(t){ return !t.hasAttribute('data-center'); });
+    rows.forEach(function(r, i){ if (labels[i]) labels[i].textContent = labelOf(r); });
+  }
+
+  function setupScores(){
+    var sec = wheelSection();
+    if (sec){
+      var rows = qsa('.clue-list .row', sec);
+      rows.forEach(function(row, idx){
+        var host = row.querySelector('span:not(.ws)') || row.querySelector('b') || row;
+        if (!row.querySelector('.ws')){ var ws = document.createElement('span'); ws.className = 'ws'; ws.setAttribute('contenteditable', 'false'); host.appendChild(ws); }
+        var v = readScore(row, 'data-score');
+        var wsEl = row.querySelector('.ws'); if (wsEl) wsEl.textContent = v ? ' · ' + v + ' 分' : '';
+      });
+      var wrap = sec.querySelector('.wheel-svg-wrap');
+      if (wrap){
+        var old = wrap.querySelector('.wheelpick'); if (old) old.remove();
+        var wp = document.createElement('div'); wp.className = 'wheelpick'; wp.setAttribute('contenteditable', 'false');
+        rows.forEach(function(row, idx){
+          var r = document.createElement('div'); r.className = 'wr';
+          var nm = document.createElement('b'); nm.textContent = labelOf(row); nm.title = nm.textContent;
+          r.appendChild(nm);
+          r.appendChild(makePick(readScore(row, 'data-score'), function(v){
+            if (v) row.setAttribute('data-score', String(v)); else row.removeAttribute('data-score');
+            changed(); setupScores();
+          }));
+          wp.appendChild(r);
+        });
+        wrap.appendChild(wp);
+        var hint = wrap.querySelector('.wheel-hint');
+        if (hint){
+          var done = rows.filter(function(r){ return readScore(r, 'data-score'); }).length;
+          hint.textContent = done === 0 ? '轮盘还没有分数。请你按左边的线索，在下面自己点 1—10 分。'
+            : (done === rows.length ? '轮盘按你点的分数画出。想改就再点别的分数；点已选的分数可以取消。'
+            : '已点 ' + done + '/' + rows.length + ' 个领域。全部点完后，轮盘会连成完整的图形。');
+        }
+      }
+      drawWheel();
+    }
+    var ns = nineSection();
+    if (ns){
+      qsa('.nine .g', ns).forEach(function(g){
+        var v = readScore(g, 'data-score');
+        var box = g.querySelector('.scorebox');
+        if (box){ box.textContent = v ? v + ' 分' : '由你标'; box.classList.toggle('filled', !!v); box.setAttribute('contenteditable', 'false'); }
+        var old = g.querySelector('.scorepick'); if (old) old.remove();
+        g.appendChild(makePick(v, function(nv){
+          if (nv) g.setAttribute('data-score', String(nv)); else g.removeAttribute('data-score');
+          changed(); setupScores();
+        }));
+      });
+    }
+  }
+
+  /* ---------- 快照与本机暂存 ---------- */
+  function snapshot(){
+    var c = page.cloneNode(true);
+    qsa('.scorepick, .wheelpick', c).forEach(function(e){ e.remove(); });
+    qsa('[contenteditable]', c).forEach(function(e){ e.removeAttribute('contenteditable'); });
+    qsa('.scorebox', c).forEach(function(e){ e.classList.remove('filled'); if (!e.getAttribute('class')) e.removeAttribute('class'); });
+    return c.innerHTML;
+  }
+  function storeKey(){ return 'shine-review-report:' + reportId; }
+  function saveLocal(){
+    try { localStorage.setItem(storeKey(), JSON.stringify({ v: 1, base: reportId, html: snapshot(), t: Date.now() })); return true; }
+    catch (e) { return false; }
+  }
+  function loadLocal(){
+    try { var s = localStorage.getItem(storeKey()); return s ? JSON.parse(s) : null; } catch (e) { return null; }
+  }
+  function setStatus(t){ if (statusEl) statusEl.textContent = t || ''; }
+  function changed(){
+    dirty = true;
+    var ok = saveLocal();
+    setStatus(ok ? '已修改，并已在这个浏览器里暂存（刷新后还在）。要长期保存或发给别人，请点「保存这份报告」。'
+                 : '已修改。这个浏览器不能暂存，刷新会丢失，请点「保存这份报告」。');
+  }
+
+  /* ---------- 保存为文件 ---------- */
+  function buildFile(){
+    var doc = document.documentElement.cloneNode(true);
+    qsa('.editbar', doc).forEach(function(e){ e.remove(); });
+    qsa('.scorepick, .wheelpick', doc).forEach(function(e){ e.remove(); });
+    qsa('[contenteditable]', doc).forEach(function(e){ e.removeAttribute('contenteditable'); });
+    doc.removeAttribute('data-edit-ready');
+    qsa('.scorebox', doc).forEach(function(e){ e.classList.remove('filled'); if (!e.getAttribute('class')) e.removeAttribute('class'); });
+    /* 轮盘上画出的分数线保留在文件里；重新打开时脚本会按分数重画 */
+    var d = new Date();
+    function z(x){ return (x < 10 ? '0' : '') + x; }
+    var stamp = d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + '-' + z(d.getHours()) + z(d.getMinutes());
+    var meta = doc.querySelector('meta[name="shine-report-saved"]');
+    if (!meta){ meta = document.createElement('meta'); meta.setAttribute('name', 'shine-report-saved'); doc.querySelector('head').appendChild(meta); }
+    meta.setAttribute('content', d.toISOString());
+    var title = (document.title || '复盘报告').replace(/[\\\/:*?"<>|]+/g, '').trim() || '复盘报告';
+    return { html: '<!doctype html>\n' + doc.outerHTML, name: title + '-已修改-' + stamp + '.html' };
+  }
+  function saveFile(){
+    var f = buildFile();
+    var blob = new Blob([f.html], { type: 'text/html;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = f.name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    dirty = false;
+    setStatus('已下载「' + f.name + '」。这份文件里保存了你改的文字和点的分数，之后请打开这份新文件。');
+  }
+  function restoreOriginal(){
+    if (!window.confirm('回到这份文件刚打开时的样子？之后在这里做的修改会被清掉（已下载保存的文件不受影响）。')) return;
+    try { localStorage.removeItem(storeKey()); } catch (e) {}
+    location.reload();
+  }
+
+  function makeBar(){
+    bar = document.createElement('div'); bar.className = 'editbar'; bar.setAttribute('contenteditable', 'false');
+    var tip = document.createElement('span'); tip.className = 'tip';
+    tip.textContent = (wheelSection() ? '点击报告里的文字就能直接修改；生命之轮和人生九宫格的分数，点 1—10 来打。' : '点击报告里的文字就能直接修改。') + '改完请点「保存这份报告」。';
+    var save = document.createElement('button'); save.type = 'button'; save.className = 'save'; save.textContent = '保存这份报告';
+    save.addEventListener('click', saveFile);
+    var more = document.createElement('details'); more.className = 'more';
+    var sum = document.createElement('summary'); sum.textContent = '更多'; more.appendChild(sum);
+    var rb = document.createElement('button'); rb.type = 'button'; rb.addEventListener('click', function(){ dirty = false; }); rb.textContent = '放弃修改，回到打开时的样子';
+    rb.addEventListener('click', restoreOriginal); more.appendChild(rb);
+    statusEl = document.createElement('span'); statusEl.className = 'st';
+    bar.appendChild(tip); bar.appendChild(save); bar.appendChild(more); bar.appendChild(statusEl);
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+
+  function enableEditing(){
+    page.setAttribute('contenteditable', 'true');
+    page.setAttribute('spellcheck', 'false');
+    qsa('.num', page).forEach(function(e){ e.setAttribute('contenteditable', 'false'); });
+    document.documentElement.setAttribute('data-edit-ready', '1');
+  }
+
+  function init(){
+    reportId = hash(page.innerHTML);
+    var saved = loadLocal();
+    var restored = false;
+    if (saved && saved.base === reportId && typeof saved.html === 'string' && saved.html !== page.innerHTML){
+      page.innerHTML = saved.html; restored = true;
+    }
+    makeBar();
+    enableEditing();
+    setupScores();
+    if (restored) setStatus('已恢复上次在这个浏览器里的修改。要长期保存或发给别人，请点「保存这份报告」。');
+    page.addEventListener('input', function(e){
+      if (e.target && e.target.closest && e.target.closest('.scorepick, .wheelpick')) return;
+      syncWheelLabels();
+      var sec = wheelSection();
+      if (sec){ var rows = qsa('.clue-list .row', sec), names = qsa('.wheelpick .wr b'); rows.forEach(function(r, i){ if (names[i]) names[i].textContent = labelOf(r); }); }
+      changed();
+    });
+    page.addEventListener('paste', function(e){
+      /* 粘贴时只保留文字，避免带进别的样式 */
+      var t = e.target; if (!t || !t.closest || t.closest('[contenteditable="false"]')) return;
+      if (!e.clipboardData) return;
+      e.preventDefault();
+      var text = e.clipboardData.getData('text/plain');
+      document.execCommand('insertText', false, text);
+    });
+    window.addEventListener('beforeunload', function(e){ if (dirty){ e.preventDefault(); e.returnValue = ''; } });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  window.__reportEdit = { snapshot: snapshot, buildFile: buildFile, saveFile: saveFile };
+})();
+</script>
+</body>
+</html>
